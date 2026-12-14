@@ -1,0 +1,7 @@
+CARPETA DEL ÁLBUM
+-----------------
+1. Copia aquí tus fotos (JPG, PNG, WebP o SVG). Tamaño sugerido: 1200 px de ancho, menos de 400 KB cada una.
+2. Abre data/event.json y edita la lista "album":
+     { "src": "album/mi-foto.jpg", "alt": "Descripción corta", "caption": "Texto que aparece al abrirla" }
+3. Borra las fotos de ejemplo (foto-01.svg, foto-02.svg, foto-03.svg) y sus líneas en el JSON.
+Si la lista queda vacía, la sección "Álbum" se oculta sola.

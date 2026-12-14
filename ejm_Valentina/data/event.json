@@ -1,0 +1,41 @@
+{
+  "event": {
+    "honoree": "Valentina",
+    "age": 30,
+    "datetime": "2026-12-31T18:00:00-06:00",
+    "timezone": "America/Costa_Rica",
+    "rsvpDeadline": "2026-12-24T23:59:59-06:00",
+    "intro": "Una noche para celebrar 30 años entre familia y amigos. Sin protocolo ni discursos largos: solo la gente que importa, buena mesa y música hasta tarde.",
+    "motive": "Hay noches que se recuerdan por la gente que las habita. Esta es una de ellas: una mesa larga, luz cálida y las personas que han hecho estos treinta años memorables.",
+    "venue": {
+      "name": "Casa Heredia",
+      "address": "Barva, Heredia, Costa Rica",
+      "mapsUrl": "https://maps.app.goo.gl/NysFhBf5ATvETsE78"
+    },
+    "dressCode": {
+      "title": "Formal nocturno",
+      "detail": "un detalle de color negro y blanco"
+    },
+    "hosts": "Familia Hernández y amigos de Valentina",
+    "ticker": ["2026", "18:00 h", "Casa Heredia", "Barva", "Heredia", "30 años"]
+  },
+
+  "rsvp": {
+    "endpoint": "",
+    "maxCompanions": 4,
+    "options": [
+      { "id": "yes", "label": "Opción A", "title": "Definitivamente sí", "attending": true },
+      { "id": "no", "label": "Opción B", "title": "Lamentablemente no", "attending": false }
+    ]
+  },
+
+  "organizer": {
+    "pin": "3030"
+  },
+
+  "album": [
+    { "src": "album/foto-01.jpeg", "alt": "Felicidad", "caption": "Felicidad" },
+    { "src": "album/foto-02.jpeg", "alt": "Amor", "caption": "Amor" },
+    { "src": "album/foto-03.jpeg", "alt": "Diversión", "caption": "Diversión" }
+  ]
+}

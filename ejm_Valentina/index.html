@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Valentina · 30 — Confirmar asistencia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f121c">
+  <meta name="description" content="Invitación a los 30 años de Valentina. Confirma tu asistencia.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main>
+    <!-- ───────── Portada ───────── -->
+    <header class="hero" id="inicio">
+      <div class="hero__body">
+        <p class="eyebrow hero__eyebrow" id="hero-eyebrow"></p>
+        <h1 class="hero__name" id="hero-name"></h1>
+        <p class="hero__lead" id="hero-lead"></p>
+        <a class="btn btn--lime hero__cta" href="#confirmacion" id="hero-cta">
+          <span>Confirmar asistencia</span>
+          <svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track" id="ticker"></div>
+      </div>
+    </header>
+
+    <!-- ───────── 01 · El motivo ───────── -->
+    <section class="section" id="motivo" aria-labelledby="motivo-title">
+      <p class="eyebrow reveal">01 / El motivo</p>
+      <h2 class="statement reveal" id="motivo-title" style="--d:80ms"></h2>
+      <p class="muted reveal" id="motivo-info" style="--d:160ms"></p>
+    </section>
+
+    <!-- ───────── 02 · Cuenta regresiva ───────── -->
+    <section class="section" id="cuenta" aria-labelledby="cuenta-title">
+      <p class="eyebrow reveal">02 / Cuenta regresiva</p>
+      <h2 class="title reveal" id="cuenta-title" style="--d:80ms">Falta poco</h2>
+
+      <div class="countdown reveal" id="countdown" role="timer" aria-live="off" style="--d:160ms">
+        <div class="countdown__cell"><span class="countdown__num" data-unit="days">--</span><span class="countdown__label">Días</span></div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="hours">--</span><span class="countdown__label">Horas</span></div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="minutes">--</span><span class="countdown__label">Min</span></div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="seconds">--</span><span class="countdown__label">Seg</span></div>
+      </div>
+
+      <div class="info reveal" style="--d:240ms">
+        <div class="info__row">
+          <p class="label">Fecha y hora</p>
+          <p class="mono-lg" id="info-date"></p>
+          <p class="mono-lg mono-lg--lime" id="info-time"></p>
+        </div>
+        <div class="info__row">
+          <p class="label">Lugar</p>
+          <p class="serif-md" id="info-venue"></p>
+          <p class="muted" id="info-address"></p>
+          <a class="link-mono" id="info-map" href="#" target="_blank" rel="noopener">Ver en el mapa <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="info__row">
+          <p class="label">Código de vestimenta</p>
+          <p class="serif-md" id="info-dress"></p>
+        </div>
+        <div class="info__row">
+          <p class="label" id="info-deadline"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 03 · Confirmación ───────── -->
+    <section class="section" id="confirmacion" aria-labelledby="rsvp-title">
+      <p class="eyebrow reveal">03 / Confirmación</p>
+      <h2 class="title reveal" id="rsvp-title" style="--d:80ms">¿Serás parte de la noche?</h2>
+      <p class="muted reveal" id="rsvp-sub" style="--d:160ms"></p>
+
+      <div class="rsvp reveal" style="--d:240ms">
+        <ol class="steps" aria-label="Progreso">
+          <li class="steps__dot is-active" data-step="1">01</li>
+          <li class="steps__line" aria-hidden="true"><i></i></li>
+          <li class="steps__dot" data-step="2">02</li>
+        </ol>
+
+        <!-- Paso 1: elegir opción -->
+        <div class="pane" id="pane-1">
+          <div class="options" id="options"></div>
+          <p class="notice" id="closed-notice" hidden>Las confirmaciones ya cerraron. Escríbele directamente a la familia si aún quieres asistir.</p>
+        </div>
+
+        <!-- Paso 2: datos -->
+        <form class="pane form" id="pane-2" hidden novalidate>
+          <div class="field">
+            <label for="f-name">Tu nombre</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido" maxlength="80" required>
+            <p class="field__error" id="err-name" role="alert" hidden>Escribe tu nombre para reservarte un lugar.</p>
+          </div>
+
+          <div class="field" id="field-companions">
+            <label for="f-companions">¿Cuántas personas te acompañan?</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" id="comp-minus" aria-label="Quitar acompañante">−</button>
+              <output id="f-companions" class="stepper__value" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" id="comp-plus" aria-label="Agregar acompañante">+</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-diet">
+            <label for="f-diet">Restricciones alimentarias</label>
+            <input id="f-diet" name="diet" type="text" placeholder="Vegetariano, alergias, etc." maxlength="120">
+          </div>
+
+          <div class="field">
+            <label for="f-message">Un mensaje para <span id="honoree-inline">Valentina</span> (opcional)</label>
+            <textarea id="f-message" name="message" rows="4" placeholder="Escribe algo bonito" maxlength="400"></textarea>
+          </div>
+
+          <div class="form__actions">
+            <button type="submit" class="btn btn--lime" id="submit-btn"><span>Confirmar asistencia</span></button>
+            <button type="button" class="btn-text" id="back-btn">Volver</button>
+          </div>
+        </form>
+
+        <!-- Paso final: gracias -->
+        <div class="pane done" id="pane-done" hidden aria-live="polite">
+          <svg class="done__check" viewBox="0 0 52 52" width="64" height="64" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 27l8 8 14-17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="serif-md done__title" id="done-title"></h3>
+          <p class="muted" id="done-text"></p>
+          <p class="notice" id="done-sync" hidden></p>
+          <div class="form__actions">
+            <button type="button" class="btn btn--lime" id="ics-btn"><span>Agregar al calendario</span></button>
+            <button type="button" class="btn-text" id="edit-btn">Cambiar mi respuesta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 04 · Álbum ───────── -->
+    <section class="section" id="album" aria-labelledby="album-title" hidden>
+      <p class="eyebrow reveal">04 / Álbum</p>
+      <h2 class="title reveal" id="album-title" style="--d:80ms">Treinta años en imágenes</h2>
+      <div class="gallery reveal" id="gallery" style="--d:160ms"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__brand" id="footer-brand"></p>
+    <p class="eyebrow eyebrow--quiet" id="footer-hosts"></p>
+    <button type="button" class="btn-text btn-text--quiet" id="open-panel">Panel del organizador</button>
+  </footer>
+
+  <!-- ───────── Panel del organizador ───────── -->
+  <dialog class="panel" id="panel" aria-labelledby="panel-title">
+    <div class="panel__head">
+      <h2 class="serif-md" id="panel-title">Panel del organizador</h2>
+      <button type="button" class="icon-btn" id="panel-close" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <form class="panel__lock" id="panel-lock" novalidate>
+      <label for="pin">PIN de acceso</label>
+      <div class="panel__lock-row">
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+        <button type="submit" class="btn btn--lime btn--sm"><span>Entrar</span></button>
+      </div>
+      <p class="field__error" id="pin-error" role="alert" hidden>PIN incorrecto. Inténtalo de nuevo.</p>
+    </form>
+
+    <div class="panel__content" id="panel-content" hidden>
+      <div class="stats">
+        <div><span class="stats__num" id="stat-yes">0</span><span class="label">Personas asisten</span></div>
+        <div><span class="stats__num" id="stat-no">0</span><span class="label">No asisten</span></div>
+        <div><span class="stats__num" id="stat-total">0</span><span class="label">Respuestas</span></div>
+      </div>
+      <ul class="guests" id="guest-list"></ul>
+      <p class="muted small" id="panel-note">Las respuestas se guardan en este dispositivo. Para recibirlas en otro lugar, configura <code>rsvp.endpoint</code> en <code>data/event.json</code>.</p>
+      <div class="form__actions">
+        <button type="button" class="btn btn--lime btn--sm" id="export-btn"><span>Exportar CSV</span></button>
+        <button type="button" class="btn-text" id="refresh-btn" hidden>Actualizar</button>
+        <button type="button" class="btn-text" id="clear-btn">Borrar respuestas</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ───────── Visor del álbum ───────── -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visor de fotos">
+    <button type="button" class="icon-btn lightbox__close" id="lb-close" aria-label="Cerrar">✕</button>
+    <button type="button" class="icon-btn lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="icon-btn lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Foto siguiente">›</button>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
